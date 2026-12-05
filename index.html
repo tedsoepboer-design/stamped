@@ -278,7 +278,7 @@ en:{hdM:"Managerial career",ct:"(caretaker)",posM:"Former position",dDesc:"10 ne
  who:"Who is it?",guess:"Your guess",shoot:"Shoot",idk:"I don't know",streak:"Streak",goalS:"Goal",timeS:"Time",missS:"Miss",goal:"Goal!",
  bonus:b=>` incl. ${b} clock bonus`,late:"Out of time",nopts:"No points",next:"Next",ft:"Full time",draw:"It's a draw",wins:n=>`${n} wins`,
  pb:"New personal best",scored:(r,n,s)=>`${r} of ${n} scored · best streak ${s}`,miss:"Miss",again:"Rematch",menu:"Change settings",back:"Menu",quit:"Quit match? Tap again"},
-nl:{hdM:"Trainerscarrière",ct:"(interim)",posM:"Vroegere positie",dDesc:"Elke dag 10 nieuwe paspoorten, hetzelfde voor iedereen die in het Nederlands speelt. Vergelijk je score met vrienden.",dc1:"Typ de naam",dc2:"Eén poging per dag",dc3:"Nieuw om middernacht",newG:"Regels wijzigen",toMc:"Toon 4 opties",toMcP:"max 75 ptn",cSub:"Andere competities, moeilijker, of speel met 2–6 vrienden",tipT:"Maak het je eigen",tipD:"Kies de competitie die jij het best kent, maak het moeilijker, of speel met maximaal 6 vrienden.",tipB:"Stel je spel samen",solo:"Alleen",play:"Spelen",custom:"Stel je spel samen",hideS:"Instellingen verbergen",passTo:n=>`Geef de telefoon aan ${n}`,firstUp:n=>`${n} begint`,ready:"Ik ben er klaar voor",how:"Zo speel je",h1s:"Tik op Spelen: Premier League op Makkelijk",h2s:"Maak het je eigen: Stel je spel samen",h3s:"Elke dag: een nieuwe Dagelijkse uitdaging",daily:"Dagelijkse uitdaging",dInfo:n=>`10 paspoorten · typ de naam`,edition:"Nederlandse editie",dPlay:"Speel die van vandaag",dResume:"Ga verder",dDone:"Klaar voor vandaag",nextIn:t=>`Nieuwe over ${t}`,dStreak:n=>`${n} dag${n===1?"":"en"} op rij`,shot:"Maak een screenshot en daag je vrienden uit",brand:"Stamped",tag:"Elke carrière laat een stempel achter",h1:'Raad het <span>spelerspaspoort</span>',sub:"Clubs, jaren, wedstrijden en goals. Raad de speler voor het fluitsignaal.",mini:"Clubloopbaan",
+nl:{hdM:"Trainerscarrière",ct:"(interim)",posM:"Vroegere positie",dDesc:"Elke dag 10 nieuwe paspoorten, hetzelfde voor iedereen die in het Nederlands speelt. Vergelijk je score met vrienden.",dc1:"Typ de naam",dc2:"Eén poging per dag",dc3:"Nieuw om middernacht",newG:"Regels wijzigen",toMc:"Toon 4 opties",toMcP:"max 75 ptn",cSub:"Andere competities, moeilijker, of speel met 2–6 vrienden",tipT:"Maak het je eigen",tipD:"Kies de competitie die jij het best kent, maak het moeilijker, of speel met maximaal 6 vrienden.",tipB:"Stel je spel samen",solo:"Alleen",play:"Spelen",custom:"Stel je spel samen",hideS:"Instellingen verbergen",passTo:n=>`Geef de telefoon aan ${n}`,firstUp:n=>`${n} begint`,ready:"Ik ben er klaar voor",how:"Zo speel je",h1s:"Tik op Spelen: Eredivisie op Makkelijk",h2s:"Maak het je eigen: Stel je spel samen",h3s:"Elke dag: een nieuwe Dagelijkse uitdaging",daily:"Dagelijkse uitdaging",dInfo:n=>`10 paspoorten · typ de naam`,edition:"Nederlandse editie",dPlay:"Speel die van vandaag",dResume:"Ga verder",dDone:"Klaar voor vandaag",nextIn:t=>`Nieuwe over ${t}`,dStreak:n=>`${n} dag${n===1?"":"en"} op rij`,shot:"Maak een screenshot en daag je vrienden uit",brand:"Stamped",tag:"Elke carrière laat een stempel achter",h1:'Raad het <span>spelerspaspoort</span>',sub:"Clubs, jaren, wedstrijden en goals. Raad de speler voor het fluitsignaal.",mini:"Clubloopbaan",
  mode:"Spelvorm",ansStyle:"Manier van antwoorden",comp:"Competitie",diff:"Moeilijkheid",pass:"Paspoorten",passEach:"Paspoorten per speler",clock:"Schotklok",
  m_mc:"Meerkeuze",m_mcd:"Kies uit 4 namen · 100 pnt",m_type:"Zelf invullen",m_typed:"Typ zelf de naam · 150 pnt",m_vs:"Samen spelen",m_vsd:"2–6 spelers · geef de telefoon door",np:"Spelers",turn:n=>`${n} is aan de beurt`,
  d1:"Makkelijk",d1d:"Bekende spelers",d2:"Gemiddeld",d2d:"Gemengd",d3:"Moeilijk",d3d:"Cultspelers",mc:"Meerkeuze",off:"Uit",sec:"sec",all:"Alle competities",
@@ -330,11 +330,13 @@ const T=k=>I18N[LANG][k]??I18N.en[k];
 const posT=p=>{if(!p)return T("unk");const m=POS[LANG];return m?(m[p.toLowerCase()]||p):p};
 const defNames=()=>[1,2,3,4,5,6].map(i=>T("p")+" "+i);
 const isDefName=(v,i)=>Object.keys(I18N).some(l=>v===(I18N[l].p+" "+(i+1)));
-function setLang(l){if(!I18N[l])return;LANG=l;store.set("lang",l);C.names=C.names.map((v,i)=>isDefName(v,i)?defNames()[i]:v);saveCfg();paintChrome()}
+function setLang(l){if(!I18N[l])return;LANG=l;store.set("lang",l);if(!store.get("customized",false)&&typeof C!=="undefined"){C.lg=new Set(defLg());C.mode="mc";C.diff=1}C.names=C.names.map((v,i)=>isDefName(v,i)?defNames()[i]:v);saveCfg();paintChrome()}
 function paintChrome(){document.documentElement.lang=LANG;document.title=T("brand");const b=document.getElementById("brandName");if(b)b.textContent=T("brand");document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x.dataset.l===LANG))}
 const MODES=()=>[{k:"mc",l:T("m_mc"),d:T("m_mcd")},{k:"type",l:T("m_type"),d:T("m_typed")},{k:"vs",l:T("m_vs"),d:T("m_vsd")}];
 const DIFF=()=>[{k:1,l:T("d1"),d:T("d1d")},{k:2,l:T("d2"),d:T("d2d")},{k:3,l:T("d3"),d:T("d3d")}];
-let C=Object.assign({mode:"type",vsAns:"mc",lg:["EPL"],diff:1,rounds:10,clock:0,np:2,names:defNames()},store.get("cfg3",{}));
+/* first game: multiple choice on Easy; Eredivisie for Dutch players, Premier League for everyone else */
+const defLg=()=>LANG==="nl"?["ERE"]:["EPL"];
+let C=Object.assign({mode:"mc",vsAns:"mc",lg:defLg(),diff:1,rounds:10,clock:0,np:2,names:defNames()},store.get("cfg4",{}));
 C.names=defNames().map((d,i)=>C.names[i]||d);C.np=Math.min(6,Math.max(2,+C.np||2));
 C.lg=new Set(C.lg||[]);
 let G=null,timer=null;
@@ -359,7 +361,7 @@ const rngFor=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=M
 const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n);return `${Math.floor(t/36e5)}h ${pad(Math.floor(t%36e5/6e4))}m`};
 const dailyState=()=>{const d=store.get("daily-"+LANG,null);return d&&d.d===dayKey()?d:null};
 const squares=log=>`<div class="sqs">${log.map(x=>`<i class="${x.ok?(x.h?"y":"g"):"r"}"></i>`).join("")}</div>`;
-const saveCfg=()=>store.set("cfg3",{...C,lg:[...C.lg]});
+const saveCfg=()=>store.set("cfg4",{...C,lg:[...C.lg]});
 
 async function load(){
   paintChrome();app.innerHTML=`<div class="hero"><h1>${T("warm")}</h1></div>`;
