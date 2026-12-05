@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stamped</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#07140e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Stamped">
 <!-- Visitor stats: put your GoatCounter code between the quotes, e.g. content="stamped" -->
 <meta name="goatcounter" content="stamped">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,12 +69,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .brand b{flex:none}.lang button{min-width:27px;padding:0 3px;font-size:11px}.brand{gap:6px}}
 @media(max-width:350px){.brand i{display:none}}
 .hero h1,.hero .kicker{position:relative;z-index:1}
-.daily{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:4px;padding:14px 14px 14px 16px;border-radius:18px;background:linear-gradient(120deg,#ffd23f,#ffb800);color:#1a1400;box-shadow:0 6px 0 #b38f00,0 14px 30px #0007}
-.daily .dl{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.how{list-style:none;margin:0 0 12px;padding:10px 12px;display:grid;gap:6px;background:#0a1c13cc;border:2px solid var(--line);border-radius:16px}
+.how li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--chalk)}
+.how b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--chalk);color:var(--bg);font-family:"Big Shoulders Display";font-weight:900;font-size:15px}
+.how li:first-child b{background:var(--yel)}
+.kick.alt{background:var(--chalk);color:var(--bg);box-shadow:0 5px 0 #8fa89a;margin-top:4px}
+.kick.alt:active{box-shadow:0 2px 0 #8fa89a}
+.cust{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;color:var(--chalk)}
+.cust:hover,.cust.open{border-color:var(--chalk)}
+.cust .ci{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#ffffff14;color:var(--yel)}
+.cust .ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cust b{font-family:"Big Shoulders Display";font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.cust small{font-size:13px;color:var(--mute);line-height:1.3}
+.cust .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.cust .pills i{font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#ffffff14;border:1px solid var(--line);white-space:nowrap}
+.cust .cv{flex:none;font-size:18px;color:var(--mute);transition:transform .2s}.cust.open .cv{transform:rotate(180deg)}
+.tip{margin-top:14px;padding:14px 16px;border-radius:16px;border:2px dashed var(--yel);text-align:left}
+.tip b{font-family:"Big Shoulders Display";font-weight:900;font-size:20px;text-transform:uppercase;color:var(--yel)}
+.tip p{margin:4px 0 10px;font-size:14px;color:var(--chalk)}
+.tip .ghost{width:100%;min-height:46px}
+.settings{margin-top:6px;padding-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.row2 .ghost{min-height:48px;margin:0;width:100%}.row2 small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+.sugg{display:flex;flex-wrap:wrap;gap:6px}.sugg:empty{display:none}
+.sg{min-height:40px;padding:0 12px;border-radius:99px;background:var(--panel);border:2px solid var(--line);font-weight:600;font-size:15px}
+.sg:hover{border-color:var(--yel)}
+.cover{text-align:center;padding:48px 18px 28px;border-radius:22px;background:linear-gradient(160deg,#1b4a32,#0e2a1d);box-shadow:0 20px 50px #0009}
+.cover small{font-family:"Big Shoulders Display";font-weight:800;letter-spacing:.1em;color:var(--yel)}
+.cover h2{font-size:clamp(34px,9vw,52px);text-transform:uppercase;margin:10px 0 18px}
+.cover .stand{justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+.daily{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;text-align:left;margin-top:16px;padding:14px 14px 14px 16px;border-radius:18px;background:linear-gradient(120deg,#ffd23f,#ffb800);color:#1a1400;box-shadow:0 6px 0 #b38f00,0 14px 30px #0007}
+.daily .dl{min-width:0;display:flex;flex-direction:column;gap:6px}
+.daily .dtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.daily .dst{font-size:12px;font-weight:700;white-space:nowrap}
+.daily .ddesc{font-size:14px;line-height:1.35;font-weight:500}
+.daily .dchips{display:flex;flex-wrap:wrap;gap:5px}
+.daily .dchips i{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#1a140018;border:1px solid #1a140030;white-space:nowrap}
 .daily b{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;text-transform:uppercase;line-height:1}
 .daily b em{font-style:normal;opacity:.6}
 .daily small{font-size:13px;font-weight:600;opacity:.8}
-.daily .dgo{flex:none;background:#1a1400;color:var(--yel);font-family:"Big Shoulders Display";font-weight:900;font-size:17px;text-transform:uppercase;padding:10px 12px;border-radius:12px;max-width:42%;text-align:center;line-height:1.05}
+.daily .dgo{flex:none;background:#1a1400;color:var(--yel);font-family:"Big Shoulders Display";font-weight:900;font-size:17px;text-transform:uppercase;padding:12px;border-radius:12px;text-align:center;line-height:1.05}
 .daily.done{background:linear-gradient(120deg,#1d4a33,#123222);color:var(--chalk);box-shadow:0 14px 30px #0007;border:2px solid var(--line)}
 .daily.done .dgo{background:transparent;color:var(--mute);border:2px solid var(--line)}
 .sqs{display:flex;gap:4px;margin:6px 0 2px}.sqs i{width:18px;height:18px;border-radius:4px;background:#ffffff22}
@@ -76,7 +117,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .sec{font-family:"Big Shoulders Display";font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;color:var(--mute);margin:18px 0 8px}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .mode{background:var(--panel);border:2px solid var(--line);padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
-.mode b{font-family:"Big Shoulders Display";font-size:21px;font-weight:800;text-transform:uppercase;line-height:1}
+.mode b{font-family:"Big Shoulders Display";font-size:clamp(16px,4.4vw,21px);font-weight:800;text-transform:uppercase;line-height:1;hyphens:manual}
+@media(max-width:560px){.modes{grid-template-columns:1fr;gap:8px}.mode{min-height:0;gap:3px;padding:11px 14px}.mode b{font-size:21px}.mode small{font-size:13px}}
 .mode small{color:var(--mute);font-size:12px}
 .mode.on{border-color:var(--yel);background:var(--panel2);box-shadow:0 0 0 1px var(--yel) inset}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -106,6 +148,7 @@ input::placeholder{color:#6f8a7a}
 .board .sc{background:var(--yel);color:#1a1400;font-weight:900;font-size:24px}
 .board .p.on{color:var(--yel)}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px 0 10px;margin-bottom:10px;border-radius:99px;background:#ffffff14;border:2px solid var(--line);font-weight:700;font-size:14px;color:var(--chalk)}
+.topbar{display:flex;justify-content:space-between;gap:8px}.topbar .back svg{flex:none}
 .back.armed{background:var(--red);border-color:var(--red);color:#fff}
 .stand{display:flex;gap:6px;overflow-x:auto;margin:-2px 0 10px;padding-bottom:2px;scrollbar-width:none}
 .stand span{flex:none;background:#ffffff12;border:2px solid var(--line);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
@@ -196,66 +239,79 @@ if(GC&&/^[a-z0-9-]+$/.test(GC)&&!/claude/.test(location.hostname)){
   window.goatcounter={no_onload:false};
   const sc=document.createElement("script");sc.async=true;sc.src="https://gc.zgo.at/count.js";sc.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;document.head.appendChild(sc);
 }
+if("serviceWorker" in navigator&&!/claude/.test(location.hostname)&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 const track=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};
 const store={get(k,d){try{const v=localStorage.getItem("gtp:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("gtp:"+k,JSON.stringify(v))}catch(e){}}};
 
 let LG={},P=[],BUILT="";
+const FLAG={EPL:"🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}",LL:"🇪🇸",SA:"🇮🇹",BL:"🇩🇪",L1:"🇫🇷",ERE:"🇳🇱",POR:"🇵🇹",MLS:"🇺🇸"};
+const lgName=k=>(FLAG[k]?FLAG[k]+" ":"")+LG[k];
 const build=d=>{
   LG=d.leagues||{};BUILT=d.built||"";
   P=(d.players||[]).map(p=>{
     const n=String(p.n||""),w=n.split(" ");
     const keys=new Set([norm(n),norm(w[w.length-1]),norm(w.slice(1).join(" "))]);keys.delete("");
     const fl={};if(p.fl&&typeof p.fl==="object")for(const k in p.fl)fl[k]=+p.fl[k]||0;
-    return{n,nat:String(p.nat||""),pos:String(p.pos||""),f:+p.f||0,fl,keys:[...keys],lg:new Set(p.lg||[]),
-      car:(p.c||[]).map(r=>({y:String(r[0]||""),c:String(r[1]||""),a:Number.isFinite(r[2])?r[2]:null,g:Number.isFinite(r[3])?r[3]:null,loan:!!r[4]}))};
+    const coach=p.r==="c"&&Array.isArray(p.m)&&p.m.length>0;  /* best known as a coach: show the manager career */
+    return{n,nat:String(p.nat||""),pos:String(p.pos||""),f:+p.f||0,fl,keys:[...keys],coach,lg:new Set(coach?(p.ml||[]):(p.lg||[])),
+      car:coach?p.m.map(r=>({y:String(r[0]||""),c:String(r[1]||""),a:null,g:null,loan:false,ct:!!r[2]}))
+        :(p.c||[]).map(r=>({y:String(r[0]||""),c:String(r[1]||""),a:Number.isFinite(r[2])?r[2]:null,g:Number.isFinite(r[3])?r[3]:null,loan:!!r[4]}))};
   }).filter(p=>p.n&&p.car.length);
+  const seen=new Set();NAMES=[];
+  for(const p of P){if(seen.has(p.n))continue;seen.add(p.n);NAMES.push({n:p.n,k:norm(p.n),w:p.n.split(/[\s\-']+/).map(norm).filter(Boolean)});NAMES[NAMES.length-1].s=NAMES[NAMES.length-1].w.join(" ")}
+  NAMES.sort((a,b)=>a.n.localeCompare(b.n));
 };
+let NAMES=[],OPEN=false;
+const suggest=v=>{const q=norm(v);if(q.length<3)return[];const a=[],b=[];
+  const sp=String(v).split(/[\s\-']+/).map(norm).filter(Boolean).join(" "),sq=" "+sp;
+  for(const x of NAMES){if(x.k.startsWith(q)||(" "+x.s).includes(sq))a.push(x);else if(x.k.includes(q))b.push(x);if(a.length>=6)break}
+  return a.concat(b).slice(0,6).map(x=>x.n)};
 
 const I18N={
-en:{daily:"Daily challenge",dInfo:n=>`10 passports · same for everyone today`,dPlay:"Play today's",dResume:"Continue today's",dDone:"Done for today",nextIn:t=>`New one in ${t}`,dStreak:n=>`${n} day${n===1?"":"s"} in a row`,shot:"Screenshot this and challenge your friends",brand:"Stamped",tag:"Every career leaves a stamp",h1:'Guess the Player <span>Passport</span>',sub:"Clubs, years, apps and goals. Name the player before the whistle.",mini:"Senior career",
+en:{hdM:"Managerial career",ct:"(caretaker)",posM:"Former position",dDesc:"10 new passports every day, the same for everyone playing in English. Compare scores with your friends.",dc1:"Type the name",dc2:"One go per day",dc3:"New at midnight",newG:"Change rules",toMc:"Show 4 options",toMcP:"max 75 pts",cSub:"Other leagues, harder levels, or play with 2–6 friends",tipT:"Make it yours",tipD:"Pick the league you know best, make it harder, or play with up to 6 friends.",tipB:"Customize your game",solo:"Solo",play:"Play",custom:"Customize your game",hideS:"Hide settings",passTo:n=>`Pass the phone to ${n}`,firstUp:n=>`${n} starts`,ready:"I'm ready",how:"How to play",h1s:"Tap Play: Premier League on Easy",h2s:"Make it yours: Customize your game",h3s:"Every day: a new Daily challenge",daily:"Daily challenge",dInfo:n=>`10 passports · type the name`,edition:"English edition",dPlay:"Play today's",dResume:"Continue today's",dDone:"Done for today",nextIn:t=>`New one in ${t}`,dStreak:n=>`${n} day${n===1?"":"s"} in a row`,shot:"Screenshot this and challenge your friends",brand:"Stamped",tag:"Every career leaves a stamp",h1:'Guess the Player <span>Passport</span>',sub:"Clubs, years, apps and goals. Name the player before the whistle.",mini:"Senior career",
  mode:"Game mode",ansStyle:"Answer style",comp:"Competition",diff:"Difficulty",pass:"Passports",passEach:"Passports each",clock:"Shot clock",
- m_mc:"Quiz",m_mcd:"4 options · 100",m_type:"Name him",m_typed:"Type it · 150",m_vs:"Multiplayer",m_vsd:"2–6 players · pass the phone",np:"Players",turn:n=>`${n}'s turn`,
- d1:"Famous",d1d:"Top 25%",d2:"Mixed",d2d:"Top 65%",d3:"Cult",d3d:"Deep cuts",mc:"Multiple choice",off:"Off",sec:"sec",all:"All leagues",
+ m_mc:"Multiple choice",m_mcd:"Pick from 4 names · 100 pts",m_type:"Answer outright",m_typed:"Type the name yourself · 150 pts",m_vs:"Multi\u00adplayer",m_vsd:"2–6 players · pass the phone",np:"Players",turn:n=>`${n}'s turn`,
+ d1:"Easy",d1d:"Famous players",d2:"Medium",d2d:"Mixed",d3:"Hard",d3d:"Cult heroes",mc:"Multiple choice",off:"Off",sec:"sec",all:"All leagues",
  kick:"Kick off",none:"No players here",players:n=>`${n} player${n===1?"":"s"} in this selection.`,cards:"Hints are yellow cards: −25 each.",beat:"Beat the clock for bonus points.",updated:d=>`Data updated ${d}.`,best:"Best",
  p:"Player",warm:'Warming <span>up</span>…',noP:'No <span>players</span>',broken:"The data file (players.json) is missing or damaged.",
  hd:"Senior career*",years:"Years",team:"Team",apps:"Apps",gls:"(Gls)",loan:"(loan)",total:"Total",nat:"Nationality",pos:"Position",unk:"unknown",hint:"hint",
  who:"Who is it?",guess:"Your guess",shoot:"Shoot",idk:"I don't know",streak:"Streak",goalS:"Goal",timeS:"Time",missS:"Miss",goal:"Goal!",
  bonus:b=>` incl. ${b} clock bonus`,late:"Out of time",nopts:"No points",next:"Next",ft:"Full time",draw:"It's a draw",wins:n=>`${n} wins`,
  pb:"New personal best",scored:(r,n,s)=>`${r} of ${n} scored · best streak ${s}`,miss:"Miss",again:"Rematch",menu:"Change settings",back:"Menu",quit:"Quit match? Tap again"},
-nl:{daily:"Dagelijkse uitdaging",dInfo:n=>`10 paspoorten · voor iedereen hetzelfde`,dPlay:"Speel die van vandaag",dResume:"Ga verder",dDone:"Klaar voor vandaag",nextIn:t=>`Nieuwe over ${t}`,dStreak:n=>`${n} dag${n===1?"":"en"} op rij`,shot:"Maak een screenshot en daag je vrienden uit",brand:"Stamped",tag:"Elke carrière laat een stempel achter",h1:'Raad het <span>spelerspaspoort</span>',sub:"Clubs, jaren, wedstrijden en goals. Raad de speler voor het fluitsignaal.",mini:"Clubloopbaan",
+nl:{hdM:"Trainerscarrière",ct:"(interim)",posM:"Vroegere positie",dDesc:"Elke dag 10 nieuwe paspoorten, hetzelfde voor iedereen die in het Nederlands speelt. Vergelijk je score met vrienden.",dc1:"Typ de naam",dc2:"Eén poging per dag",dc3:"Nieuw om middernacht",newG:"Regels wijzigen",toMc:"Toon 4 opties",toMcP:"max 75 ptn",cSub:"Andere competities, moeilijker, of speel met 2–6 vrienden",tipT:"Maak het je eigen",tipD:"Kies de competitie die jij het best kent, maak het moeilijker, of speel met maximaal 6 vrienden.",tipB:"Stel je spel samen",solo:"Alleen",play:"Spelen",custom:"Stel je spel samen",hideS:"Instellingen verbergen",passTo:n=>`Geef de telefoon aan ${n}`,firstUp:n=>`${n} begint`,ready:"Ik ben er klaar voor",how:"Zo speel je",h1s:"Tik op Spelen: Premier League op Makkelijk",h2s:"Maak het je eigen: Stel je spel samen",h3s:"Elke dag: een nieuwe Dagelijkse uitdaging",daily:"Dagelijkse uitdaging",dInfo:n=>`10 paspoorten · typ de naam`,edition:"Nederlandse editie",dPlay:"Speel die van vandaag",dResume:"Ga verder",dDone:"Klaar voor vandaag",nextIn:t=>`Nieuwe over ${t}`,dStreak:n=>`${n} dag${n===1?"":"en"} op rij`,shot:"Maak een screenshot en daag je vrienden uit",brand:"Stamped",tag:"Elke carrière laat een stempel achter",h1:'Raad het <span>spelerspaspoort</span>',sub:"Clubs, jaren, wedstrijden en goals. Raad de speler voor het fluitsignaal.",mini:"Clubloopbaan",
  mode:"Spelvorm",ansStyle:"Manier van antwoorden",comp:"Competitie",diff:"Moeilijkheid",pass:"Paspoorten",passEach:"Paspoorten per speler",clock:"Schotklok",
- m_mc:"Quiz",m_mcd:"4 opties · 100",m_type:"Noem hem",m_typed:"Typ het · 150",m_vs:"Samen spelen",m_vsd:"2–6 spelers · geef de telefoon door",np:"Spelers",turn:n=>`${n} is aan de beurt`,
- d1:"Bekend",d1d:"Top 25%",d2:"Gemengd",d2d:"Top 65%",d3:"Cult",d3d:"Voor kenners",mc:"Meerkeuze",off:"Uit",sec:"sec",all:"Alle competities",
+ m_mc:"Meerkeuze",m_mcd:"Kies uit 4 namen · 100 pnt",m_type:"Zelf invullen",m_typed:"Typ zelf de naam · 150 pnt",m_vs:"Samen spelen",m_vsd:"2–6 spelers · geef de telefoon door",np:"Spelers",turn:n=>`${n} is aan de beurt`,
+ d1:"Makkelijk",d1d:"Bekende spelers",d2:"Gemiddeld",d2d:"Gemengd",d3:"Moeilijk",d3d:"Cultspelers",mc:"Meerkeuze",off:"Uit",sec:"sec",all:"Alle competities",
  kick:"Aftrap",none:"Geen spelers",players:n=>`${n} speler${n===1?"":"s"} in deze selectie.`,cards:"Hints zijn gele kaarten: −25 per stuk.",beat:"Wees de klok voor en pak bonuspunten.",updated:d=>`Gegevens bijgewerkt op ${d}.`,best:"Record",
  p:"Speler",warm:'Even <span>warmlopen</span>…',noP:'Geen <span>spelers</span>',broken:"Het gegevensbestand (players.json) ontbreekt of is beschadigd.",
  hd:"Clubloopbaan*",years:"Jaren",team:"Club",apps:"Wed.",gls:"(Dlp.)",loan:"(huur)",total:"Totaal",nat:"Nationaliteit",pos:"Positie",unk:"onbekend",hint:"hint",
  who:"Wie is het?",guess:"Jouw antwoord",shoot:"Schiet",idk:"Weet ik niet",streak:"Reeks",goalS:"Goal",timeS:"Tijd",missS:"Mis",goal:"Goal!",
  bonus:b=>` incl. ${b} klokbonus`,late:"Tijd is om",nopts:"Geen punten",next:"Volgende",ft:"Einde wedstrijd",draw:"Gelijkspel",wins:n=>`${n} wint`,
  pb:"Nieuw persoonlijk record",scored:(r,n,s)=>`${r} van ${n} goed · langste reeks ${s}`,miss:"Mis",again:"Revanche",menu:"Instellingen wijzigen",back:"Menu",quit:"Stoppen? Tik nogmaals"},
-es:{daily:"Reto diario",dInfo:n=>`10 pasaportes · el mismo para todos hoy`,dPlay:"Jugar el de hoy",dResume:"Continuar",dDone:"Hecho por hoy",nextIn:t=>`Nuevo en ${t}`,dStreak:n=>`${n} día${n===1?"":"s"} seguido${n===1?"":"s"}`,shot:"Haz una captura y reta a tus amigos",brand:"Stamped",tag:"Cada carrera deja su sello",h1:'Adivina el <span>pasaporte</span> del jugador',sub:"Clubes, años, partidos y goles. Adivina el jugador antes del pitido final.",mini:"Trayectoria",
+es:{hdM:"Carrera como entrenador",ct:"(interino)",posM:"Antigua posición",dDesc:"10 pasaportes nuevos cada día, los mismos para todos los que juegan en español. Compara tu puntuación con tus amigos.",dc1:"Escribe el nombre",dc2:"Un intento al día",dc3:"Nuevo a medianoche",newG:"Cambiar reglas",toMc:"Ver 4 opciones",toMcP:"máx. 75 pts",cSub:"Otras ligas, más dificultad o juega con 2–6 amigos",tipT:"Hazlo a tu medida",tipD:"Elige la liga que mejor conoces, sube la dificultad o juega con hasta 6 amigos.",tipB:"Personaliza tu partida",solo:"Solo",play:"Jugar",custom:"Personaliza tu partida",hideS:"Ocultar ajustes",passTo:n=>`Pásale el móvil a ${n}`,firstUp:n=>`Empieza ${n}`,ready:"Estoy listo",how:"Cómo se juega",h1s:"Toca Jugar: Premier League en Fácil",h2s:"Hazlo a tu medida: Personaliza tu partida",h3s:"Cada día: un nuevo Reto diario",daily:"Reto diario",dInfo:n=>`10 pasaportes · escribe el nombre`,edition:"Edición en español",dPlay:"Jugar el de hoy",dResume:"Continuar",dDone:"Hecho por hoy",nextIn:t=>`Nuevo en ${t}`,dStreak:n=>`${n} día${n===1?"":"s"} seguido${n===1?"":"s"}`,shot:"Haz una captura y reta a tus amigos",brand:"Stamped",tag:"Cada carrera deja su sello",h1:'Adivina el <span>pasaporte</span> del jugador',sub:"Clubes, años, partidos y goles. Adivina el jugador antes del pitido final.",mini:"Trayectoria",
  mode:"Modo de juego",ansStyle:"Forma de responder",comp:"Competición",diff:"Dificultad",pass:"Pasaportes",passEach:"Pasaportes por jugador",clock:"Reloj",
- m_mc:"Quiz",m_mcd:"4 opciones · 100",m_type:"Nómbralo",m_typed:"Escríbelo · 150",m_vs:"Multijugador",m_vsd:"2–6 jugadores · pasa el móvil",np:"Jugadores",turn:n=>`Turno de ${n}`,
- d1:"Famosos",d1d:"Top 25%",d2:"Mixto",d2d:"Top 65%",d3:"De culto",d3d:"Para expertos",mc:"Opción múltiple",off:"No",sec:"seg",all:"Todas las ligas",
+ m_mc:"Opción múltiple",m_mcd:"Elige entre 4 nombres · 100 pts",m_type:"Respuesta libre",m_typed:"Escribe tú el nombre · 150 pts",m_vs:"Multi\u00adjugador",m_vsd:"2–6 jugadores · pasa el móvil",np:"Jugadores",turn:n=>`Turno de ${n}`,
+ d1:"Fácil",d1d:"Famosos",d2:"Media",d2d:"Mixto",d3:"Difícil",d3d:"De culto",mc:"Opción múltiple",off:"No",sec:"seg",all:"Todas las ligas",
  kick:"¡A jugar!",none:"Sin jugadores",players:n=>`${n} jugador${n===1?"":"es"} en esta selección.`,cards:"Las pistas son tarjetas amarillas: −25 cada una.",beat:"Gánale al reloj para sumar puntos extra.",updated:d=>`Datos actualizados el ${d}.`,best:"Récord",
  p:"Jugador",warm:'Calentando <span>motores</span>…',noP:'Sin <span>jugadores</span>',broken:"Falta el archivo de datos (players.json) o está dañado.",
  hd:"Trayectoria*",years:"Años",team:"Club",apps:"PJ",gls:"(Goles)",loan:"(cedido)",total:"Total",nat:"Nacionalidad",pos:"Posición",unk:"desconocida",hint:"pista",
  who:"¿Quién es?",guess:"Tu respuesta",shoot:"Chuta",idk:"No lo sé",streak:"Racha",goalS:"Gol",timeS:"Tiempo",missS:"Fallo",goal:"¡Gol!",
  bonus:b=>`, con ${b} de bonus por tiempo`,late:"Se acabó el tiempo",nopts:"Sin puntos",next:"Siguiente",ft:"Final del partido",draw:"Empate",wins:n=>`Gana ${n}`,
  pb:"Nuevo récord personal",scored:(r,n,s)=>`${r} de ${n} acertados · mejor racha ${s}`,miss:"Fallo",again:"Revancha",menu:"Cambiar ajustes",back:"Menú",quit:"¿Salir? Toca otra vez"},
-fr:{daily:"Défi du jour",dInfo:n=>`10 passeports · le même pour tous`,dPlay:"Jouer celui du jour",dResume:"Continuer",dDone:"Fini pour aujourd'hui",nextIn:t=>`Nouveau dans ${t}`,dStreak:n=>`${n} jour${n===1?"":"s"} d'affilée`,shot:"Fais une capture et défie tes amis",brand:"Stamped",tag:"Chaque carrière laisse sa marque",h1:'Devine le <span>passeport</span> du joueur',sub:"Clubs, années, matchs et buts. Trouve le joueur avant le coup de sifflet.",mini:"Carrière senior",
+fr:{hdM:"Carrière d'entraîneur",ct:"(intérim)",posM:"Ancien poste",dDesc:"10 nouveaux passeports chaque jour, les mêmes pour tous ceux qui jouent en français. Compare ton score avec tes amis.",dc1:"Écris le nom",dc2:"Un essai par jour",dc3:"Nouveau à minuit",newG:"Changer les règles",toMc:"Voir 4 choix",toMcP:"75 pts max",cSub:"D'autres ligues, plus difficile, ou à 2–6 entre amis",tipT:"À ta façon",tipD:"Choisis la ligue que tu connais le mieux, corse la difficulté, ou joue avec jusqu'à 6 amis.",tipB:"Personnalise ta partie",solo:"Solo",play:"Jouer",custom:"Personnalise ta partie",hideS:"Masquer les réglages",passTo:n=>`Passe le téléphone à ${n}`,firstUp:n=>`${n} commence`,ready:"Je suis prêt",how:"Comment jouer",h1s:"Touche Jouer : Premier League en Facile",h2s:"À ta façon : Personnalise ta partie",h3s:"Chaque jour : un nouveau Défi du jour",daily:"Défi du jour",dInfo:n=>`10 passeports · écris le nom`,edition:"Édition française",dPlay:"Jouer celui du jour",dResume:"Continuer",dDone:"Fini pour aujourd'hui",nextIn:t=>`Nouveau dans ${t}`,dStreak:n=>`${n} jour${n===1?"":"s"} d'affilée`,shot:"Fais une capture et défie tes amis",brand:"Stamped",tag:"Chaque carrière laisse sa marque",h1:'Devine le <span>passeport</span> du joueur',sub:"Clubs, années, matchs et buts. Trouve le joueur avant le coup de sifflet.",mini:"Carrière senior",
  mode:"Mode de jeu",ansStyle:"Façon de répondre",comp:"Compétition",diff:"Difficulté",pass:"Passeports",passEach:"Passeports par joueur",clock:"Chrono",
- m_mc:"Quiz",m_mcd:"4 choix · 100",m_type:"Nomme-le",m_typed:"Écris-le · 150",m_vs:"Multijoueur",m_vsd:"2 à 6 joueurs · passe le téléphone",np:"Joueurs",turn:n=>`Au tour de ${n}`,
- d1:"Stars",d1d:"Top 25 %",d2:"Mixte",d2d:"Top 65 %",d3:"Culte",d3d:"Pour experts",mc:"Choix multiple",off:"Non",sec:"s",all:"Toutes les ligues",
+ m_mc:"Choix multiple",m_mcd:"Choisis parmi 4 noms · 100 pts",m_type:"Réponse libre",m_typed:"Écris toi-même le nom · 150 pts",m_vs:"Multi\u00adjoueur",m_vsd:"2 à 6 joueurs · passe le téléphone",np:"Joueurs",turn:n=>`Au tour de ${n}`,
+ d1:"Facile",d1d:"Stars",d2:"Moyen",d2d:"Mixte",d3:"Difficile",d3d:"Joueurs culte",mc:"Choix multiple",off:"Non",sec:"s",all:"Toutes les ligues",
  kick:"Coup d'envoi",none:"Aucun joueur",players:n=>`${n} joueur${n===1?"":"s"} dans cette sélection.`,cards:"Les indices sont des cartons jaunes : −25 chacun.",beat:"Bats le chrono pour des points bonus.",updated:d=>`Données mises à jour le ${d}.`,best:"Record",
  p:"Joueur",warm:'Échauffement <span>en cours</span>…',noP:'Aucun <span>joueur</span>',broken:"Le fichier de données (players.json) est manquant ou endommagé.",
  hd:"Carrière senior*",years:"Saisons",team:"Club",apps:"M.",gls:"(B.)",loan:"(prêt)",total:"Total",nat:"Nationalité",pos:"Poste",unk:"inconnu",hint:"indice",
  who:"Qui est-ce ?",guess:"Ta réponse",shoot:"Tire",idk:"Je ne sais pas",streak:"Série",goalS:"But",timeS:"Temps",missS:"Raté",goal:"But !",
  bonus:b=>` dont ${b} de bonus chrono`,late:"Temps écoulé",nopts:"Aucun point",next:"Suivant",ft:"Fin du match",draw:"Match nul",wins:n=>`${n} gagne`,
  pb:"Nouveau record personnel",scored:(r,n,s)=>`${r} sur ${n} trouvés · meilleure série ${s}`,miss:"Raté",again:"Revanche",menu:"Modifier les réglages",back:"Menu",quit:"Quitter ? Touche encore"},
-it:{daily:"Sfida del giorno",dInfo:n=>`10 passaporti · uguale per tutti`,dPlay:"Gioca quella di oggi",dResume:"Continua",dDone:"Fatto per oggi",nextIn:t=>`Nuova tra ${t}`,dStreak:n=>`${n} giorn${n===1?"o":"i"} di fila`,shot:"Fai uno screenshot e sfida i tuoi amici",brand:"Stamped",tag:"Ogni carriera lascia il segno",h1:'Indovina il <span>passaporto</span> del giocatore',sub:"Club, anni, presenze e gol. Indovina il giocatore prima del fischio finale.",mini:"Carriera",
+it:{hdM:"Carriera da allenatore",ct:"(ad interim)",posM:"Ex ruolo",dDesc:"10 nuovi passaporti ogni giorno, uguali per tutti quelli che giocano in italiano. Confronta il punteggio con gli amici.",dc1:"Scrivi il nome",dc2:"Un tentativo al giorno",dc3:"Nuova a mezzanotte",newG:"Cambia regole",toMc:"Mostra 4 opzioni",toMcP:"max 75 pt",cSub:"Altri campionati, più difficile, o gioca con 2–6 amici",tipT:"Fallo a modo tuo",tipD:"Scegli il campionato che conosci meglio, alza la difficoltà o gioca con fino a 6 amici.",tipB:"Personalizza la tua partita",solo:"Da solo",play:"Gioca",custom:"Personalizza la tua partita",hideS:"Nascondi impostazioni",passTo:n=>`Passa il telefono a ${n}`,firstUp:n=>`Inizia ${n}`,ready:"Sono pronto",how:"Come si gioca",h1s:"Tocca Gioca: Premier League a livello Facile",h2s:"A modo tuo: Personalizza la tua partita",h3s:"Ogni giorno: una nuova Sfida del giorno",daily:"Sfida del giorno",dInfo:n=>`10 passaporti · scrivi il nome`,edition:"Edizione italiana",dPlay:"Gioca quella di oggi",dResume:"Continua",dDone:"Fatto per oggi",nextIn:t=>`Nuova tra ${t}`,dStreak:n=>`${n} giorn${n===1?"o":"i"} di fila`,shot:"Fai uno screenshot e sfida i tuoi amici",brand:"Stamped",tag:"Ogni carriera lascia il segno",h1:'Indovina il <span>passaporto</span> del giocatore',sub:"Club, anni, presenze e gol. Indovina il giocatore prima del fischio finale.",mini:"Carriera",
  mode:"Modalità",ansStyle:"Come rispondere",comp:"Campionato",diff:"Difficoltà",pass:"Passaporti",passEach:"Passaporti a testa",clock:"Cronometro",
- m_mc:"Quiz",m_mcd:"4 opzioni · 100",m_type:"Dimmi chi è",m_typed:"Scrivilo · 150",m_vs:"Multigiocatore",m_vsd:"2–6 giocatori · passa il telefono",np:"Giocatori",turn:n=>`Tocca a ${n}`,
- d1:"Famosi",d1d:"Top 25%",d2:"Misto",d2d:"Top 65%",d3:"Di culto",d3d:"Per esperti",mc:"Scelta multipla",off:"No",sec:"s",all:"Tutti i campionati",
+ m_mc:"Scelta multipla",m_mcd:"Scegli tra 4 nomi · 100 pt",m_type:"Risposta libera",m_typed:"Scrivi tu il nome · 150 pt",m_vs:"Multi\u00adgiocatore",m_vsd:"2–6 giocatori · passa il telefono",np:"Giocatori",turn:n=>`Tocca a ${n}`,
+ d1:"Facile",d1d:"Famosi",d2:"Media",d2d:"Misto",d3:"Difficile",d3d:"Di culto",mc:"Scelta multipla",off:"No",sec:"s",all:"Tutti i campionati",
  kick:"Calcio d'inizio",none:"Nessun giocatore",players:n=>`${n} giocator${n===1?"e":"i"} in questa selezione.`,cards:"Gli indizi sono cartellini gialli: −25 l'uno.",beat:"Batti il cronometro per punti bonus.",updated:d=>`Dati aggiornati al ${d}.`,best:"Record",
  p:"Giocatore",warm:'Riscaldamento <span>in corso</span>…',noP:'Nessun <span>giocatore</span>',broken:"Il file dei dati (players.json) manca o è danneggiato.",
  hd:"Carriera*",years:"Anni",team:"Squadra",apps:"Pres.",gls:"(Reti)",loan:"(prestito)",total:"Totale",nat:"Nazionalità",pos:"Ruolo",unk:"sconosciuto",hint:"indizio",
@@ -267,7 +323,7 @@ const POS={fr:{goalkeeper:"Gardien",defender:"Défenseur","centre-back":"Défens
  nl:{goalkeeper:"Keeper",defender:"Verdediger","centre-back":"Centrale verdediger","full-back":"Back","left-back":"Linksback","right-back":"Rechtsback",midfielder:"Middenvelder","defensive midfielder":"Verdedigende middenvelder","attacking midfielder":"Aanvallende middenvelder",winger:"Vleugelspeler",forward:"Aanvaller",striker:"Spits","centre-forward":"Centrumspits"},
  es:{goalkeeper:"Portero",defender:"Defensa","centre-back":"Defensa central","full-back":"Lateral","left-back":"Lateral izquierdo","right-back":"Lateral derecho",midfielder:"Centrocampista","defensive midfielder":"Mediocentro defensivo","attacking midfielder":"Mediapunta",winger:"Extremo",forward:"Delantero",striker:"Delantero centro","centre-forward":"Delantero centro"}};
 let LANG=(()=>{try{const v=JSON.parse(localStorage.getItem("gtp:lang"));if(I18N[v])return v}catch(e){}const n=(navigator.language||"en").slice(0,2);return I18N[n]?n:"en"})();
-const CC={Netherlands:"NL",Germany:"DE",France:"FR",Spain:"ES",Italy:"IT",Portugal:"PT",Belgium:"BE",Brazil:"BR",Argentina:"AR",Uruguay:"UY",Colombia:"CO",Mexico:"MX","United States":"US",Chile:"CL",Paraguay:"PY",Peru:"PE",Ecuador:"EC",Venezuela:"VE",Croatia:"HR",Serbia:"RS","Bosnia and Herzegovina":"BA",Slovenia:"SI",Montenegro:"ME","North Macedonia":"MK",Albania:"AL",Kosovo:"XK",Greece:"GR",Turkey:"TR",Poland:"PL","Czech Republic":"CZ",Czechia:"CZ",Slovakia:"SK",Hungary:"HU",Romania:"RO",Bulgaria:"BG",Ukraine:"UA",Russia:"RU",Georgia:"GE",Armenia:"AM",Austria:"AT",Switzerland:"CH",Denmark:"DK",Sweden:"SE",Norway:"NO",Finland:"FI",Iceland:"IS","Republic of Ireland":"IE",Ireland:"IE",Israel:"IL",Morocco:"MA",Algeria:"DZ",Tunisia:"TN",Egypt:"EG",Nigeria:"NG",Ghana:"GH","Ivory Coast":"CI",Senegal:"SN",Cameroon:"CM",Mali:"ML",Guinea:"GN","South Africa":"ZA",Japan:"JP","South Korea":"KR",Australia:"AU",Iran:"IR",Suriname:"SR","Curaçao":"CW","Cape Verde":"CV",Angola:"AO","DR Congo":"CD",Jamaica:"JM",Canada:"CA","Costa Rica":"CR",Honduras:"HN",Gabon:"GA","Burkina Faso":"BF",Zambia:"ZM",Zimbabwe:"ZW","New Zealand":"NZ",China:"CN","Saudi Arabia":"SA",Qatar:"QA",Luxembourg:"LU",Estonia:"EE",Latvia:"LV",Lithuania:"LT",Belarus:"BY",Togo:"TG",Benin:"BJ",Kenya:"KE",Uzbekistan:"UZ",Panama:"PA",Bolivia:"BO",Cyprus:"CY",Malta:"MT"};
+const CC={Netherlands:"NL",Germany:"DE",France:"FR",Spain:"ES",Italy:"IT",Portugal:"PT",Belgium:"BE",Brazil:"BR",Argentina:"AR",Uruguay:"UY",Colombia:"CO",Mexico:"MX","United States":"US",Chile:"CL",Paraguay:"PY",Peru:"PE",Ecuador:"EC",Venezuela:"VE",Croatia:"HR",Serbia:"RS","Bosnia and Herzegovina":"BA",Slovenia:"SI",Montenegro:"ME","North Macedonia":"MK",Albania:"AL",Kosovo:"XK",Greece:"GR",Turkey:"TR",Poland:"PL","Czech Republic":"CZ",Czechia:"CZ",Slovakia:"SK",Hungary:"HU",Romania:"RO",Bulgaria:"BG",Ukraine:"UA",Russia:"RU",Georgia:"GE",Armenia:"AM",Austria:"AT",Switzerland:"CH",Denmark:"DK",Sweden:"SE",Norway:"NO",Finland:"FI",Iceland:"IS","Republic of Ireland":"IE",Ireland:"IE",Israel:"IL",Morocco:"MA",Algeria:"DZ",Tunisia:"TN",Egypt:"EG",Nigeria:"NG",Ghana:"GH","Ivory Coast":"CI",Senegal:"SN",Cameroon:"CM",Mali:"ML",Guinea:"GN","South Africa":"ZA",Japan:"JP","South Korea":"KR",Australia:"AU",Iran:"IR",Suriname:"SR","Curaçao":"CW","Cape Verde":"CV",Angola:"AO","DR Congo":"CD",Jamaica:"JM",Canada:"CA","Costa Rica":"CR",Honduras:"HN",Gabon:"GA","Burkina Faso":"BF",Zambia:"ZM",Zimbabwe:"ZW","New Zealand":"NZ",China:"CN","Saudi Arabia":"SA",Qatar:"QA",Luxembourg:"LU",Estonia:"EE",Latvia:"LV",Lithuania:"LT",Belarus:"BY",Togo:"TG",Benin:"BJ",Kenya:"KE",Uzbekistan:"UZ",Panama:"PA",Bolivia:"BO",Cyprus:"CY",Malta:"MT","Guinea-Bissau":"GW","Equatorial Guinea":"GQ",Congo:"CG","Republic of the Congo":"CG",Gambia:"GM","The Gambia":"GM","Sierra Leone":"SL",Liberia:"LR",Mozambique:"MZ",Madagascar:"MG",Comoros:"KM",Mauritania:"MR",Libya:"LY",Sudan:"SD",Ethiopia:"ET",Uganda:"UG",Tanzania:"TZ",Rwanda:"RW",Burundi:"BI",Namibia:"NA",Malawi:"MW",Botswana:"BW","Central African Republic":"CF",Niger:"NE",Chad:"TD",Haiti:"HT","Trinidad and Tobago":"TT",Guadeloupe:"GP",Martinique:"MQ","French Guiana":"GF",Aruba:"AW","El Salvador":"SV",Guatemala:"GT",Bermuda:"BM",Grenada:"GD",Moldova:"MD",Azerbaijan:"AZ",Kazakhstan:"KZ","Faroe Islands":"FO",Liechtenstein:"LI",Andorra:"AD","San Marino":"SM",Gibraltar:"GI",Indonesia:"ID",Philippines:"PH",Thailand:"TH",Vietnam:"VN",India:"IN",Iraq:"IQ",Syria:"SY",Lebanon:"LB",Jordan:"JO","United Arab Emirates":"AE",Oman:"OM",Kuwait:"KW",Bahrain:"BH","North Korea":"KP"};
 const UKN={fr:{England:"Angleterre",Scotland:"Écosse",Wales:"Pays de Galles","Northern Ireland":"Irlande du Nord"},it:{England:"Inghilterra",Scotland:"Scozia",Wales:"Galles","Northern Ireland":"Irlanda del Nord"},nl:{England:"Engeland",Scotland:"Schotland",Wales:"Wales","Northern Ireland":"Noord-Ierland"},es:{England:"Inglaterra",Scotland:"Escocia",Wales:"Gales","Northern Ireland":"Irlanda del Norte"}};
 const natT=n=>{if(!n)return "";if(LANG==="en")return n;if(UKN[LANG]&&UKN[LANG][n])return UKN[LANG][n];try{return CC[n]?new Intl.DisplayNames([LANG],{type:"region"}).of(CC[n]):n}catch(e){return n}};
 const T=k=>I18N[LANG][k]??I18N.en[k];
@@ -278,7 +334,7 @@ function setLang(l){if(!I18N[l])return;LANG=l;store.set("lang",l);C.names=C.name
 function paintChrome(){document.documentElement.lang=LANG;document.title=T("brand");const b=document.getElementById("brandName");if(b)b.textContent=T("brand");document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x.dataset.l===LANG))}
 const MODES=()=>[{k:"mc",l:T("m_mc"),d:T("m_mcd")},{k:"type",l:T("m_type"),d:T("m_typed")},{k:"vs",l:T("m_vs"),d:T("m_vsd")}];
 const DIFF=()=>[{k:1,l:T("d1"),d:T("d1d")},{k:2,l:T("d2"),d:T("d2d")},{k:3,l:T("d3"),d:T("d3d")}];
-let C=Object.assign({mode:"mc",vsAns:"mc",lg:[],diff:2,rounds:10,clock:0,np:2,names:defNames()},store.get("cfg",{}));
+let C=Object.assign({mode:"type",vsAns:"mc",lg:["EPL"],diff:1,rounds:10,clock:0,np:2,names:defNames()},store.get("cfg3",{}));
 C.names=defNames().map((d,i)=>C.names[i]||d);C.np=Math.min(6,Math.max(2,+C.np||2));
 C.lg=new Set(C.lg||[]);
 let G=null,timer=null;
@@ -286,8 +342,12 @@ let G=null,timer=null;
 const fameOf=(p,global)=>global?p.f:(p.fl[LANG]??p.f);
 const poolFor=(lg,diff,global)=>{
   const base=P.filter(p=>lg.size===0||[...lg].some(l=>p.lg.has(l))).sort((x,y)=>fameOf(y,global)-fameOf(x,global)||(x.n<y.n?-1:1));
-  const n=base.length,a=Math.max(1,Math.ceil(n*.25)),b=Math.max(1,Math.ceil(n*.65));
-  return diff===1?base.slice(0,a):diff===2?base.slice(0,b):base.slice(a);
+  const n=base.length,big=n>=400;
+  /* Easy = the household names, Medium = mixed, Hard = cult heroes (the very obscure tail is left out) */
+  const a=big?Math.min(Math.ceil(n*.08),300):Math.max(1,Math.ceil(n*.25)),
+        b=big?Math.min(Math.ceil(n*.25),1000):Math.max(1,Math.ceil(n*.65)),
+        c=big?Math.min(Math.ceil(n*.55),3000):n;
+  return diff===1?base.slice(0,a):diff===2?base.slice(0,b):base.slice(a,c);
 };
 const pool=()=>poolFor(C.lg,C.diff);
 /* daily challenge: same passports for everyone on the same calendar day */
@@ -297,9 +357,9 @@ const dayNum=()=>{const [y,m,d]=dayKey().split("-").map(Number);return Math.roun
 const rngFor=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
   return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}};
 const untilMidnight=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.max(0,m-n);return `${Math.floor(t/36e5)}h ${pad(Math.floor(t%36e5/6e4))}m`};
-const dailyState=()=>{const d=store.get("daily",null);return d&&d.d===dayKey()?d:null};
+const dailyState=()=>{const d=store.get("daily-"+LANG,null);return d&&d.d===dayKey()?d:null};
 const squares=log=>`<div class="sqs">${log.map(x=>`<i class="${x.ok?(x.h?"y":"g"):"r"}"></i>`).join("")}</div>`;
-const saveCfg=()=>store.set("cfg",{...C,lg:[...C.lg]});
+const saveCfg=()=>store.set("cfg3",{...C,lg:[...C.lg]});
 
 async function load(){
   paintChrome();app.innerHTML=`<div class="hero"><h1>${T("warm")}</h1></div>`;
@@ -331,32 +391,42 @@ function home(){
     </svg>
     <div class="mini" aria-hidden="true"><div>${T("mini")}</div><p>1992 <b>Man United</b></p><p>1995 <b>→ Preston</b></p><p>2003 <b>Real Madrid</b></p><p>2007 <b>LA Galaxy</b></p></div>
   </div>
-  ${(()=>{const st=dailyState(),done=st&&st.done,ds=store.get("dstreak",{last:"",n:0});
-    return `<button class="daily${done?" done":""}" id="daily">
-      <span class="dl"><b>${T("daily")} <em>#${dayNum()}</em></b><small>${T("dInfo")(dayNum())}</small>
-      ${done?`${squares(st.log)}<small>${st.sc[0]} · ${T("nextIn")(untilMidnight())}</small>`:ds.n&&ds.last?`<small>${T("dStreak")(ds.n)}</small>`:""}</span>
-      <span class="dgo">${done?T("dDone"):st?T("dResume"):T("dPlay")}</span></button>`})()}
+  ${store.get("played",false)?"":`<ol class="how" aria-label="${T("how")}"><li><b>1</b>${T("h1s")}</li><li><b>2</b>${T("h2s")}</li><li><b>3</b>${T("h3s")}</li></ol>`}
+  <button class="kick alt" id="start" ${n<1?"disabled":""}>${n<1?T("none"):T("play")}</button>
+  <button class="cust${OPEN?" open":""}" id="custom" aria-expanded="${OPEN}">
+    <span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
+    <span class="ct"><b>${T("custom")}</b><small>${T("cSub")}</small>
+    <span class="pills">${[C.lg.size?[...C.lg].map(lgName).join(" + "):T("all"),DIFF().find(d=>d.k===C.diff).l,C.mode==="vs"?`${MODES().find(m=>m.k==="vs").l.replace(/\u00ad/g,"")} · ${C.np}`:MODES().find(m=>m.k===C.mode).l.replace(/\u00ad/g,""),`${C.rounds} ${(C.mode==="vs"?T("passEach"):T("pass")).toLowerCase()}`].concat(C.clock?[C.clock+" "+T("sec")]:[]).map(x=>`<i>${esc(x)}</i>`).join("")}</span></span>
+    <span class="cv" aria-hidden="true">▾</span></button>
+  ${OPEN?`<div class="settings">
   <div class="sec">${T("mode")}</div>
   <div class="modes">${MODES().map(m=>`<button class="mode${C.mode===m.k?" on":""}" data-a="mode" data-v="${m.k}"><b>${m.l}</b><small>${m.d}</small></button>`).join("")}</div>
   ${C.mode==="vs"?`<div class="sec">${T("np")}</div>${seg("np",[2,3,4,5,6].map(n=>({k:n,l:String(n)})),C.np)}
-  <div class="names">${Array.from({length:C.np},(_,i)=>`<input type="text" id="n${i}" value="${esc(C.names[i])}" aria-label="${T("p")} ${i+1}" maxlength="16">`).join("")}</div>
+  <div class="names">${Array.from({length:C.np},(_,i)=>`<input type="text" id="n${i}" value="${isDefName(C.names[i],i)?"":esc(C.names[i])}" placeholder="${esc(defNames()[i])}" aria-label="${T("p")} ${i+1}" maxlength="16" autocomplete="off" autocapitalize="words">`).join("")}</div>
   <div class="sec">${T("ansStyle")}</div>${seg("vsAns",[{k:"mc",l:T("mc")},{k:"type",l:T("m_type")}],C.vsAns)}`:""}
   <div class="sec">${T("comp")}</div>
-  <div class="chips"><button class="chip${C.lg.size===0?" on":""}" data-a="lg" data-v="all">${T("all")}</button>${Object.entries(LG).map(([k,v])=>`<button class="chip${C.lg.has(k)?" on":""}" data-a="lg" data-v="${esc(k)}">${esc(v)}</button>`).join("")}</div>
+  <div class="chips"><button class="chip${C.lg.size===0?" on":""}" data-a="lg" data-v="all">${T("all")}</button>${Object.entries(LG).map(([k,v])=>`<button class="chip${C.lg.has(k)?" on":""}" data-a="lg" data-v="${esc(k)}">${esc(lgName(k))}</button>`).join("")}</div>
   <div class="sec">${T("diff")}</div>${seg("diff",DIFF(),C.diff)}
   <div class="sec">${C.mode==="vs"?T("passEach"):T("pass")}</div>${seg("rounds",[5,10,15].map(r=>({k:r,l:String(r)})),C.rounds)}
   <div class="sec">${T("clock")}</div>${seg("clock",[{k:0,l:T("off")},{k:30,l:"30 "+T("sec")},{k:15,l:"15 "+T("sec")}],C.clock)}
-  <button class="kick" id="start" ${n<1?"disabled":""}>${n<1?T("none"):T("kick")}</button>
+  <button class="kick" id="start2" ${n<1?"disabled":""}>${n<1?T("none"):T("kick")}</button></div>`:""}
+  ${(()=>{const st=dailyState(),done=st&&st.done,ds=store.get("dstreak",{last:"",n:0});
+    return `<button class="daily${done?" done":""}" id="daily">
+      <span class="dl"><span class="dtop"><b>${T("daily")} <em>#${dayNum()}</em></b>${ds.n&&ds.last?`<span class="dst">🔥 ${T("dStreak")(ds.n)}</span>`:""}</span>
+      ${done?`${squares(st.log)}<small>${st.sc[0]} · ${T("nextIn")(untilMidnight())}</small>`
+        :`<span class="ddesc">${T("dDesc")}</span><span class="dchips"><i>⌨ ${T("dc1")}</i><i>① ${T("dc2")}</i><i>🕛 ${T("dc3")}</i></span>${st?`<small>${st.i}/10</small>`:""}`}</span>
+      <span class="dgo">${done?T("dDone"):st?T("dResume"):T("dPlay")}</span></button>`})()}
   <p class="note">${T("players")(n)} ${T("cards")}${C.clock?" "+T("beat"):""}${BUILT?" "+T("updated")(esc(BUILT)):""}</p>
   ${bests.length?`<div class="best">${bests.map(([k,v])=>{const[m,d]=k.split("-");return `<span>${T("best")} ${m==="mc"?T("m_mc"):T("m_type")} · ${DIFF().find(x=>x.k===+d).l}: ${+v}</span>`}).join("")}</div>`:""}
   </section>`;
 }
 
+function goHome(settings){OPEN=!!settings;home();const c=settings&&document.querySelector(".cust");if(c)c.scrollIntoView({block:"start"});else scrollTo({top:0})}
 app.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||b.disabled)return;
   const a=b.dataset.a,v=b.dataset.v;
   if(a){
-    keepNames();
+    keepNames();store.set("customized",true);
     if(a==="mode")C.mode=v;
     if(a==="vsAns")C.vsAns=v;
     if(a==="diff")C.diff=+v;
@@ -366,82 +436,107 @@ app.addEventListener("click",e=>{
     if(a==="lg"){if(v==="all")C.lg.clear();else C.lg.has(v)?C.lg.delete(v):C.lg.add(v)}
     saveCfg();return home();
   }
-  if(b.id==="start"){keepNames();saveCfg();return start()}
+  if(b.id==="start"||b.id==="start2"){keepNames();saveCfg();return start()}
+  if(b.id==="custom"){keepNames();OPEN=!OPEN;home();if(OPEN)document.querySelector(".settings").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.id==="tune"){G=null;return goHome(true)}
+  if(b.id==="ready")return round();
+  if(b.dataset.sug!==undefined){const g=document.getElementById("guess");if(g)g.value=b.dataset.sug;return answer(b.dataset.sug)}
   if(b.id==="daily"){const st=dailyState();if(st&&st.done){G={daily:true,q:Array(st.log.length),log:st.log,sc:st.sc,tracked:1,best:st.best};return end()}return startDaily()}
   if(b.dataset.opt!==undefined)return answer(b.dataset.opt);
   if(b.dataset.hint!==undefined)return hint(+b.dataset.hint);
   if(b.id==="sub")return submitTyped();
+  if(b.id==="toMc")return toMc();
   if(b.id==="give")return answer(null);
   if(b.id==="next")return next();
   if(b.id==="again")return start();
-  if(b.id==="menu"){G=null;return home()}
-  if(b.id==="quit"){
-    if(b.dataset.armed){clearInterval(timer);track(`quit/${G.daily?"daily":C.mode}/at-${G.i+1}`,`Match quit at passport ${G.i+1} of ${G.q.length}`);G=null;home();return scrollTo({top:0})}
+  if(b.id==="menu"){const d=G&&G.daily;G=null;return goHome(!d)}
+  if(b.id==="quit"||b.id==="newg"){
+    const lbl=b.id==="quit"?T("back"):T("newG");
+    if(b.dataset.armed||G.log.length===0&&G.i===0&&!G.done){clearInterval(timer);if(G.log.length)track(`quit/${G.daily?"daily":C.mode}/at-${G.i+1}`,`Match quit at passport ${G.i+1} of ${G.q.length}`);G=null;return goHome(b.id==="newg")}
+    document.querySelectorAll(".topbar .back").forEach(x=>{if(x!==b&&x.dataset.armed){delete x.dataset.armed;x.classList.remove("armed");x.querySelector("span").textContent=x.id==="quit"?T("back"):T("newG")}});
     b.dataset.armed="1";b.classList.add("armed");b.querySelector("span").textContent=T("quit");
-    setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.querySelector("span").textContent=T("back")}},3000);
+    setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.querySelector("span").textContent=lbl}},3000);
   }
 });
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;keepNames();setLang(b.dataset.l);if(!G&&P.length)home();else if(G&&!document.querySelector(".board"))end()});
+app.addEventListener("input",e=>{if(e.target.id!=="guess"||G&&G.done)return;const box=document.getElementById("sugg");if(!box)return;
+  box.innerHTML=suggest(e.target.value).map(n=>`<button class="sg" data-sug="${esc(n)}">${esc(n)}</button>`).join("")});
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="guess"){e.preventDefault();submitTyped()}});
 document.addEventListener("keydown",e=>{
   if(!G||e.target.tagName==="INPUT")return;
   const ki=e.key.length===1?"1234abcd".indexOf(e.key.toLowerCase()):-1;
-  if(!G.done&&G.ans==="mc"&&ki>=0)answer(String(ki%4));
-  else if(G.done&&(e.key==="Enter"||e.key===" ")){e.preventDefault();next()}
+  if(!G.done&&(G.ans==="mc"||G.mcNow)&&ki>=0)answer(String(ki%4));
+  else if(G.done&&document.getElementById("next")&&(e.key==="Enter"||e.key===" ")){e.preventDefault();next()}
 });
 const keepNames=()=>{for(let i=0;i<6;i++){const el=document.getElementById("n"+i);if(el)C.names[i]=el.value.trim()||defNames()[i]}};
 
 function startDaily(){
-  const pl=poolFor(new Set(),2,true),rng=rngFor("stamped-"+dayKey());
-  G={daily:true,vs:false,ans:"mc",diff:2,clock:0,rng,q:shuf(pl,rng).slice(0,Math.min(10,pl.length)),i:0,sc:[0,0],streak:0,best:0,log:[],pool:pl,t0:Date.now()};
-  G.optsAll=G.q.map(p=>{let cand=[...shuf(pl.filter(x=>x!==p),rng)];cand.sort((a,b)=>(a.pos===p.pos?0:1)-(b.pos===p.pos?0:1));return shuf([p,...cand.slice(0,3)],rng)});
+  const pl=poolFor(new Set(),2,false),rng=rngFor("stamped-"+dayKey()+"-"+LANG);
+  G={daily:true,vs:false,ans:"type",diff:2,clock:0,rng,q:shuf(pl,rng).slice(0,Math.min(10,pl.length)),i:0,sc:[0,0],streak:0,best:0,log:[],pool:pl,t0:Date.now()};
   const st=dailyState();
   if(st&&!st.done){Object.assign(G,{i:st.i,sc:st.sc,streak:st.streak,best:st.best,log:st.log})}
   if(G.i>=G.q.length)return end();
-  track("start/daily",`Daily #${dayNum()} started · ${LANG}`);
+  track(`start/daily/${LANG}`,`Daily #${dayNum()} started · ${LANG} edition`);
   round();
 }
 function start(){
   const pl=pool(),vs=C.mode==="vs";
   const np=vs?C.np:1,total=Math.min(C.rounds*np,pl.length-pl.length%np);
-  G={vs,np,ans:vs?C.vsAns:C.mode,diff:C.diff,clock:C.clock,q:shuf(pl).slice(0,total),i:0,sc:Array(Math.max(2,np)).fill(0),streak:0,best:0,log:[],pool:pl,t0:Date.now()};
+  let q=shuf(pl).slice(0,total);
+  if(vs){q.sort((a,b)=>fameOf(b)-fameOf(a));const g=[];for(let i=0;i<q.length;i+=np)g.push(shuf(q.slice(i,i+np)));q=shuf(g).flat()}
+  G={vs,np,ans:vs?C.vsAns:C.mode,diff:C.diff,clock:C.clock,q,i:0,sc:Array(Math.max(2,np)).fill(0),streak:0,best:0,log:[],pool:pl,t0:Date.now()};
+  store.set("played",true);
   track(`start/${C.mode}/${["","famous","mixed","cult"][C.diff]}`,`Match started · ${C.mode} · ${LANG} · ${C.lg.size?[...C.lg].join("+"):"all"} · ${G.q.length} passports`);
-  round();
+  turn();
+}
+function turn(){
+  if(!G.vs)return round();
+  const who=G.i%G.np;
+  app.innerHTML=`${topBar()}
+  <section class="cover"><small>${G.i+1}/${G.q.length}</small>
+  <h2>${G.i===0?esc(T("firstUp")(C.names[who])):esc(T("passTo")(C.names[who]))}</h2>
+  <div class="stand">${C.names.slice(0,G.np).map((nm,i)=>`<span class="${i===who?"on":""}">${esc(nm)} <b>${G.sc[i]}</b></span>`).join("")}</div>
+  <button class="kick" id="ready">${T("ready")}</button></section>`;
+  scrollTo({top:0});
 }
 
 const passport=(p,stamp)=>{const st=p.car.some(r=>r.a!=null);return `<article class="pp">
-  <div class="hd">${T("hd")}</div>
+  <div class="hd">${T(p.coach?"hdM":"hd")}</div>
   ${stamp||""}
   <table><thead><tr><th>${T("years")}</th><th>${T("team")}</th>${st?`<th class="n">${T("apps")}</th><th class="n">${T("gls")}</th>`:""}</tr></thead><tbody>
-  ${p.car.map(r=>`<tr class="${r.loan?"loan":""}"><td>${esc(r.y)}</td><td>${r.loan?"→ ":""}<a>${esc(r.c)}</a>${r.loan?" "+T("loan"):""}</td>${st?`<td class="n">${r.a??"–"}</td><td class="n">${r.g==null?"":"("+r.g+")"}</td>`:""}</tr>`).join("")}
+  ${p.car.map(r=>`<tr class="${r.loan?"loan":""}"><td>${esc(r.y)}</td><td>${r.loan?"→ ":""}<a>${esc(r.c)}</a>${r.loan?" "+T("loan"):""}${r.ct?" "+T("ct"):""}</td>${st?`<td class="n">${r.a??"–"}</td><td class="n">${r.g==null?"":"("+r.g+")"}</td>`:""}</tr>`).join("")}
   ${st?`<tr class="tot"><td>${T("total")}</td><td></td><td class="n">${p.car.reduce((t,r)=>t+(r.a||0),0)}</td><td class="n">(${p.car.reduce((t,r)=>t+(r.g||0),0)})</td></tr>`:""}
   </tbody></table>
   <div class="cards" id="hints">${hintsHtml(p)}</div>
 </article>`};
-const hintsHtml=p=>[[T("nat"),natT(p.nat)||T("unk")],[T("pos"),posT(p.pos)]].map(([l,v],k)=>k<G.hints?`<span class="yc open"><i></i>${l}: ${esc(v)}</span>`:`<button class="yc" data-hint="${k}"><i></i>${l} ${T("hint")} · −25</button>`).join("");
+const hintsHtml=p=>[p.nat?[T("nat"),natT(p.nat)]:null,p.pos?[T(p.coach?"posM":"pos"),posT(p.pos)]:null].filter(Boolean).map(([l,v],k)=>k<G.hints?`<span class="yc open"><i></i>${l}: ${esc(v)}</span>`:`<button class="yc" data-hint="${k}"><i></i>${l} ${T("hint")} · −25</button>`).join("");
 
+const topBar=()=>`<div class="topbar"><button class="back" id="quit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T("back")}</span></button>${G.daily?"":`<button class="back" id="newg"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span>${T("newG")}</span></button>`}</div>`;
 function boardHtml(){
   const who=G.i%(G.np||1);
-  return `<button class="back" id="quit"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${T("back")}</span></button><div class="board">
+  return `${topBar()}<div class="board">
     <div class="rd">${G.i+1}/${G.q.length}</div>
     ${G.vs?`<div class="mid"><span class="p on">${esc(T("turn")(C.names[who]))}</span></div><div class="sc">${G.sc[who]}</div>`
           :`<div class="mid"><span>${G.daily?T("daily")+" #"+dayNum():G.ans==="mc"?T("m_mc"):T("m_type")}</span><em>${T("streak")} ${G.streak}</em></div><div class="sc">${G.sc[0]}</div>`}
   </div>${G.vs?`<div class="stand">${C.names.slice(0,G.np).map((nm,i)=>`<span class="${i===who?"on":""}">${esc(nm)} <b>${G.sc[i]}</b></span>`).join("")}</div>`:""}${G.clock?`<div class="clock"><i id="clk" style="width:100%"></i></div>`:""}`;
 }
 
+function mkOpts(p){
+  let cand=[...shuf(G.pool.filter(x=>x!==p)),...shuf(P.filter(x=>x!==p&&!G.pool.includes(x)))];
+  if(G.diff>1)cand.sort((a,b)=>(a.pos===p.pos?0:1)-(b.pos===p.pos?0:1));
+  cand.sort((a,b)=>(a.coach===p.coach?0:1)-(b.coach===p.coach?0:1));  /* coaches get coach options */
+  G.opts=shuf([p,...cand.slice(0,3)]);
+}
+const optsHtml=()=>`<div class="ask">${T("who")}</div>`+G.opts.map((o,k)=>`<button class="opt" data-opt="${k}"><kbd>${"ABCD"[k]}</kbd><span class="nm">${esc(o.n)}</span><span class="mk"></span></button>`).join("");
+function toMc(){if(G.done||G.mcNow)return;G.mcNow=true;mkOpts(G.q[G.i]);document.getElementById("ans").innerHTML=optsHtml()}
 function round(){
   const p=G.q[G.i];
-  G.hints=0;G.done=false;
-  if(G.daily)G.opts=G.optsAll[G.i];
-  else if(G.ans==="mc"){
-    let cand=[...shuf(G.pool.filter(x=>x!==p)),...shuf(P.filter(x=>x!==p&&!G.pool.includes(x)))];
-    if(G.diff>1)cand.sort((a,b)=>(a.pos===p.pos?0:1)-(b.pos===p.pos?0:1));
-    G.opts=shuf([p,...cand.slice(0,3)]);
-  }
+  G.hints=0;G.done=false;G.mcNow=false;
+  if(G.ans==="mc")mkOpts(p);
   app.innerHTML=`${boardHtml()}${passport(p)}
   <div class="ans" id="ans">${G.ans==="mc"
-    ?`<div class="ask">${T("who")}</div>`+G.opts.map((o,k)=>`<button class="opt" data-opt="${k}"><kbd>${"ABCD"[k]}</kbd><span class="nm">${esc(o.n)}</span><span class="mk"></span></button>`).join("")
-    :`<div class="row"><input type="text" id="guess" placeholder="${T("who")}" autocomplete="off" autocapitalize="words" aria-label="${T("guess")}"><button class="go" id="sub">${T("shoot")}</button></div><button class="ghost" id="give">${T("idk")}</button>`}</div>
+    ?optsHtml()
+    :`<div class="row"><input type="text" id="guess" placeholder="${T("who")}" autocomplete="off" autocapitalize="words" aria-label="${T("guess")}"><button class="go" id="sub">${T("shoot")}</button></div><div class="sugg" id="sugg"></div><div class="row2"><button class="ghost" id="toMc">${T("toMc")} <small>${T("toMcP")}</small></button><button class="ghost" id="give">${T("idk")}</button></div>`}</div>
   <div id="fb"></div>`;
   const g=document.getElementById("guess");if(g)g.focus({preventScroll:true});
   startClock();
@@ -463,7 +558,8 @@ function answer(v,timeout){
   if(G.done)return;G.done=true;clearInterval(timer);
   const p=G.q[G.i],who=G.vs?G.i%G.np:0;
   let ok;
-  if(G.ans==="mc"){
+  const mc=G.ans==="mc"||G.mcNow;
+  if(mc){
     ok=v!=null&&G.opts[+v]===p;
     document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;const mk=b.querySelector(".mk");if(G.opts[k]===p){b.classList.add("ok");mk.textContent="✓"}else if(String(k)===v){b.classList.add("bad");mk.textContent="✗"}else b.classList.add("dim")});
   }else{
@@ -471,17 +567,17 @@ function answer(v,timeout){
     document.querySelectorAll("#ans input,#ans button").forEach(x=>x.disabled=true);
   }
   const bonus=ok&&G.clock?Math.max(0,G.left)*2:0;
-  const pts=ok?Math.max((G.ans==="mc"?100:150)-25*G.hints,10)+bonus:0;
+  const pts=ok?Math.max((G.ans==="mc"?100:G.mcNow?75:150)-25*G.hints,10)+bonus:0;
   G.sc[who]+=pts;
   if(!G.vs){G.streak=ok?G.streak+1:0;G.best=Math.max(G.best,G.streak)}
-  G.log.push({n:p.n,ok,pts,who,h:G.hints});
-  if(G.daily)store.set("daily",{d:dayKey(),i:G.i+1,sc:G.sc,streak:G.streak,best:G.best,log:G.log,done:false});
+  G.log.push({n:p.n,ok,pts,who,h:G.hints+(G.mcNow?1:0)});
+  if(G.daily)store.set("daily-"+LANG,{d:dayKey(),i:G.i+1,sc:G.sc,streak:G.streak,best:G.best,log:G.log,done:false});
   const pp=document.querySelector(".pp");
   pp.insertAdjacentHTML("afterbegin",`<div class="stamp ${ok?"ok":"bad"}">${ok?T("goalS"):timeout?T("timeS"):T("missS")}</div>`);
   const last=G.i===G.q.length-1;
   document.getElementById("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}">
     ${ok?`<div class="big">${T("goal")}</div>`:`<i class="rc" aria-hidden="true"></i>`}
-    <div class="who"><b>${esc(p.n)}</b><span>${ok?`+${pts}${bonus?T("bonus")(bonus):""}`:timeout?T("late"):T("nopts")} · ${esc(natT(p.nat)||"?")}, ${esc(posT(p.pos).toLowerCase())}</span></div>
+    <div class="who"><b>${esc(p.n)}</b><span>${ok?`+${pts}${bonus?T("bonus")(bonus):""}`:timeout?T("late"):T("nopts")} · ${esc([natT(p.nat),p.pos?posT(p.pos).toLowerCase():""].filter(Boolean).join(", "))}</span></div>
     <button class="go" id="next">${last?T("ft"):T("next")}</button></div>`;
   document.querySelector(".board .sc").textContent=G.sc[who];
   const sb=document.querySelectorAll(".stand b");if(sb[who])sb[who].textContent=G.sc[who];
@@ -489,7 +585,7 @@ function answer(v,timeout){
   document.getElementById("fb").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 
-function next(){if(!G||!G.done)return;G.i++;if(G.i>=G.q.length)return end();round();scrollTo({top:0,behavior:"smooth"})}
+function next(){if(!G||!G.done)return;G.i++;if(G.i>=G.q.length)return end();turn();scrollTo({top:0,behavior:"smooth"})}
 
 function end(){
   clearInterval(timer);
@@ -500,12 +596,12 @@ function end(){
   if(G.daily){
     const st=dailyState()||{};
     if(!st.done){
-      store.set("daily",{d:dayKey(),i:G.q.length,sc:G.sc,streak:G.streak,best:G.best,log:G.log,done:true});
+      store.set("daily-"+LANG,{d:dayKey(),i:G.q.length,sc:G.sc,streak:G.streak,best:G.best,log:G.log,done:true});
       const ds=store.get("dstreak",{last:"",n:0}),y=new Date();y.setDate(y.getDate()-1);
       store.set("dstreak",{last:dayKey(),n:ds.last===dayKey(y)?ds.n+1:ds.last===dayKey()?ds.n:1});
     }
     const n=store.get("dstreak",{n:1}).n;
-    top=`<div class="ft dcard"><small>${T("daily")} #${dayNum()} · ${esc(dayKey())}</small><div class="score">${G.sc[0]}</div>
+    top=`<div class="ft dcard"><small>${T("daily")} #${dayNum()} · ${T("edition")} · ${esc(dayKey())}</small><div class="score">${G.sc[0]}</div>
       <p>${right}/${G.q.length} · ${T("dStreak")(n)}</p>${squares(G.log)}<p class="shot">${T("shot")}</p><p>${T("nextIn")(untilMidnight())}</p></div>`;
   }else if(G.vs){
     const rank=C.names.slice(0,G.np).map((nm,i)=>({nm,s:G.sc[i]})).sort((a,b)=>b.s-a.s),top1=rank.filter(x=>x.s===rank[0].s);
@@ -519,6 +615,7 @@ function end(){
   }
   app.innerHTML=`<section class="end">${top}
   ${G.daily?"":`<ul class="rev">${G.log.map(x=>`<li><span>${esc(x.n)}${G.vs?` <small>· ${esc(C.names[x.who])}</small>`:""}</span><span class="r ${x.ok?"ok":"bad"}">${x.ok?"+"+x.pts:T("miss")}</span></li>`).join("")}</ul>`}
+  ${!G.daily&&!G.vs&&!store.get("customized",false)?`<div class="tip"><b>${T("tipT")}</b><p>${T("tipD")}</p><button class="ghost" id="tune">${T("tipB")} →</button></div>`:""}
   ${G.daily?"":`<button class="kick" id="again">${T("again")}</button>`}
   <button class="ghost" id="menu" style="width:100%;margin-top:10px;min-height:48px">${G.daily?T("back"):T("menu")}</button></section>`;
   scrollTo({top:0});
