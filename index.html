@@ -96,7 +96,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .lv{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px 4px;color:var(--chalk);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
 .lv b{font-size:14px}.lv small{font-size:11px;color:var(--mute)}
 .lv.on{background:var(--chalk);border-color:var(--chalk);color:var(--bg)}.lv.on small{color:#2b4a3a}
-.share{margin-top:14px}
+.share{margin-top:14px}.share.sm{font-size:18px;min-height:46px;padding:8px 14px;margin:14px auto 0;max-width:260px;display:block}
 .revh{margin:18px 0 0;font-size:13px;color:var(--mute);text-align:center}
 .rev li{display:block!important;padding:0!important}
 .rvb{display:flex;justify-content:space-between;gap:10px;width:100%;padding:10px 14px;background:none;border:0;color:inherit;text-align:left;font-size:15px;border-radius:0}
@@ -676,13 +676,12 @@ function end(){
     const key=`${G.ans}-${C.diff}`;
     const best=store.get("best",{}),rec=G.sc[0]>(best[key]||0);
     if(rec){best[key]=G.sc[0];store.set("best",best)}
-    top=`<div class="ft"><small>${rec?T("pb"):T("ft")}</small><div class="score">${G.sc[0]}</div><p>${T("scored")(right,G.q.length,G.best)}</p></div>`;
+    top=`<div class="ft"><small>${rec?T("pb"):T("ft")}</small><div class="score">${G.sc[0]}</div><p>${T("scored")(right,G.q.length,G.best)}</p><button class="kick share sm" id="share">${T("share")} ↗</button></div>`;
   }
   app.innerHTML=`<section class="end">${top}
   ${G.daily||G.vs?"":nextStep(right,G.q.length)}
   ${G.daily?"":`<p class="revh">${T("revH")}</p><ul class="rev">${G.log.map((x,i)=>`<li><button class="rvb" data-rv="${i}"><span>${esc(x.n)}${G.vs?` <small>· ${esc(C.names[x.who])}</small>`:""}</span><span class="r ${x.ok?"ok":"bad"}">${x.ok?"+"+x.pts:T("miss")} <i>▾</i></span></button><div class="rvd" id="rv${i}" hidden></div></li>`).join("")}</ul>`}
   ${G.daily?"":`<button class="kick" id="again">${T("again")}</button>`}
-  ${G.daily||G.vs?"":`<button class="ghost" id="share" style="width:100%;margin-top:10px;min-height:48px">${T("share")}</button>`}
   <button class="ghost" id="menu" style="width:100%;margin-top:10px;min-height:48px">${G.daily?T("back"):T("menu")}</button></section>`;
   scrollTo({top:0});
 }
