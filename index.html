@@ -728,7 +728,7 @@ function nextStep(right,n){
   ${st&&st.done?"":`<button class="daily nxd" id="daily"><span class="dl"><span class="dtop"><b>${T("daily")} <em>#${dayNum()}</em></b></span><span class="ddesc">${T("nxDaily")}</span></span><span class="dgo">${st?T("dResume"):T("dPlay")}</span></button>`}`;
 }
 function shareText(){
-  const right=G.log.filter(x=>x.ok).length,n=G.log.length,url=location.href.split("#")[0].split("?")[0];
+  const right=G.log.filter(x=>x.ok).length,n=G.log.length,url=location.href.split("#")[0].split("?")[0]+"?ref=share";
   const sq=G.log.map(x=>x.ok?(x.h?"🟨":"🟩"):"🟥").join("");
   if(G.daily)return `Stamped FC #${dayNum()} (${LANG.toUpperCase()})\n${sq}\n${right}/${n} · ${G.sc[0]}\n${url}`;
   const lg=C.lg.size?[...C.lg].map(k=>LG[k]).join(" + "):T("all"),lv=DIFF().find(d=>d.k===C.diff).l;
