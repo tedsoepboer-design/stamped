@@ -103,6 +103,10 @@ body.game .pp tr{scroll-margin-bottom:calc(var(--dock,200px) + 12px)}
 .dock{display:contents}
 body.game .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:600px;margin:0 auto;padding:12px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) calc(100% - 12px),rgba(7,20,14,0));box-shadow:0 -10px 24px -12px #000c}
 body.game .dock .ask{display:none}
+body.game.typing .wrap{padding-bottom:16px}
+body.game.typing .topbar,body.game.typing .board,body.game.typing .stand,body.game.typing .more,body.game.typing .row2{display:none}
+body.game.typing .dock{position:static;max-width:none;padding:10px 0 0;background:none;box-shadow:none}
+body.game.typing .pp{margin-top:4px}body.game.typing .pp tr.hid{display:none}body.game.typing .ans{display:flex;flex-direction:column}body.game.typing .sugg{order:-1;margin:0 0 6px}
 body.game .ans{margin-top:0;gap:7px}
 body.game .ans.gone{display:none}
 body.game .opt.dim{display:none}body.game .ans:has(.opt:disabled) .ask{display:none}
@@ -595,6 +599,22 @@ app.addEventListener("input",e=>{if(e.target.id!=="guess"||G&&G.done)return;
   if(G&&G.ans==="reveal"&&!G.mcNow){if(e.target.value.trim())revPause();else if(G.rvPaused)revTick()}const box=document.getElementById("sugg");if(!box)return;
   box.innerHTML=suggest(e.target.value).map(n=>`<button class="sg" data-sug="${esc(n)}">${esc(n)}</button>`).join("")});
 app.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="guess"){e.preventDefault();submitTyped()}});
+/* while the phone keyboard is open: hide everything except the passport and the typing box,
+   and put the box right under the passport so the career stays visible above the keyboard */
+/* "typing" only when an on-screen keyboard is really open: the visible area shrinks a lot while the box has focus */
+let vvBase=window.visualViewport?window.visualViewport.height:0;
+function kbCheck(){
+  const g=document.getElementById("guess"),vv=window.visualViewport,foc=!!(g&&document.activeElement===g);
+  if(vv&&(!foc||vv.height>vvBase))vvBase=Math.max(vv.height,foc?vvBase:0);   /* height without keyboard */
+  const open=!!(foc&&document.body.classList.contains("game")&&vv&&vv.height<vvBase-120);
+  if(open!==document.body.classList.contains("typing")){document.body.classList.toggle("typing",open);
+    if(open)setTimeout(()=>{const x=document.getElementById("guess");if(x)x.scrollIntoView({block:"end"})},60)}
+}
+if(window.visualViewport)window.visualViewport.addEventListener("resize",kbCheck);
+app.addEventListener("focusin",e=>{if(e.target.id==="guess")setTimeout(kbCheck,400)});
+app.addEventListener("focusout",e=>{if(e.target.id==="guess")setTimeout(()=>{const a=document.activeElement;if(!a||a.id!=="guess")document.body.classList.remove("typing")},150)});
+/* tapping Shoot or a suggestion must not close the keyboard first (that would move the buttons) */
+app.addEventListener("pointerdown",e=>{const b=e.target.closest("#sub,.sg");if(b&&document.body.classList.contains("typing"))e.preventDefault()});
 document.addEventListener("keydown",e=>{
   if(!G||e.target.tagName==="INPUT")return;
   const ki=e.key.length===1?"1234abcd".indexOf(e.key.toLowerCase()):-1;
@@ -732,6 +752,7 @@ function revealMore(){
 
 function answer(v,timeout){
   if(G.done)return;G.done=true;clearInterval(timer);
+  document.body.classList.remove("typing");const ae=document.activeElement;if(ae&&ae.id==="guess")ae.blur();
   const p=G.q[G.i],who=G.vs?G.i%G.np:0;
   let ok;
   const mc=G.ans==="mc"||G.mcNow;
